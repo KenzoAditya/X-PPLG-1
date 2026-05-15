@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memoire - X PPLG 1</title>
+    
+    <link rel="stylesheet" href="webbbbb.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFF6F6">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="logo">Logo</div>
+            <nav class="nav-menu">
+               <a href="index.html" class="nav-item" data-tooltip="Home">
+                    <span class="material-symbols-outlined">home</span>
+                </a>
+                <a href="memoire.html" class="nav-item active" data-tooltip="Memories">
+                    <span class="material-symbols-outlined">photo_camera</span>
+                </a>
+                <a href="news.html" class="nav-item" data-tooltip="News">
+                    <span class="material-symbols-outlined">campaign</span>
+                </a>
+                <a href="schedule.html" class="nav-item" data-tooltip="Schedule">
+                    <span class="material-symbols-outlined">calendar_today</span>
+                </a>
+                <a href="member.html" class="nav-item" data-tooltip="Member">
+                    <span class="material-symbols-outlined">group</span>
+                </a>
+                 <a href="randomizer.html" class="nav-item" data-tooltip="Randomizer">
+                    <span class="material-symbols-outlined">casino</span> <!-- Ikon Dadu! -->
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content" id="mainArea">
+            
+            <div class="memories-header-container">
+                <div>
+                    <h1 class="memories-title">Class Memories</h1>
+                    <p class="memories-subtitle">Capturing moments that last forever.</p>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- SEMESTER 1 -->
+            <!-- ========================================= -->
+            <div id="container-Semester 1">
+                <div class="semester-divider">
+                    <h2>Semester 1</h2>
+                    <div class="line"></div>
+                </div>
+
+                <!-- 1. FOLDER MASA MPLS -->
+                <div class="album-card" onclick="toggleAlbum('album-mpls')">
+                    <div class="album-icon-box">
+                        <span class="material-symbols-outlined">folder</span>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Our First Story</h3>
+                        <p class="album-count">16 PHOTOS</p>
+                    </div>
+                    <span class="material-symbols-outlined album-arrow">chevron_right</span>
+                </div>
+                <div class="polaroid-grid album-content" id="album-mpls" style="display: none;">
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="mplsday2dua.jpg" alt="Foto 1"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day2-1</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>15 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="mplsday2satu.jpg" alt="Foto 1"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day2-2</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>15 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="mplsday2tiga.jpg" alt="Foto 1"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day2-3</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>15 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="mplsday3empat.jpg" alt="Foto 1"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day2-4</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>15 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="mplsday4.jpg" alt="Foto 2"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day4-1</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>17 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="mplsday4-2.jpg" alt="Foto 2"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day4-2</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>17 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="mplsday4-3.jpg" alt="Foto 2"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day4-3</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>17 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="mplslasday-1.jpg" alt="Foto 2"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day5-1</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>18 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="mplslasday-2.jpg" alt="Foto 2"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day5-2</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>18 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="mplslasday-3.jpg" alt="Foto 2"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day5-3</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>18 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="mplslasday5.jpg" alt="Foto 2"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day5-4</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>18 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="mplsday-4.jpg" alt="Foto 2"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day5-5</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>18 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="mplslasday6.JPG" alt="Foto 2"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day5-6</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>18 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="mplslasday7.JPG" alt="Foto 2"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day5-7</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>18 July 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="mplsday8.JPG" alt="Foto 2"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#day5-8</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>18 July 2025</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. FOLDER MAULID NABI -->
+                <div class="album-card" onclick="toggleAlbum('album-event1')">
+                    <div class="album-icon-box">
+                        <span class="material-symbols-outlined">folder</span>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Maulid Nabi</h3>
+                        <p class="album-count">6 PHOTOS</p>
+                    </div>
+                    <span class="material-symbols-outlined album-arrow">chevron_right</span>
+                </div>
+                <div class="polaroid-grid album-content" id="album-event1" style="display: none;">
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="islam1.jpeg" alt="Maulid"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#1</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>19 Sept 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="islam2.jpeg" alt="Maulid"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#2</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>19 Sept 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="islam3.jpeg" alt="Maulid"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#3</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>19 Sept 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="islam4.jpeg" alt="Maulid"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#4</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>19 Sept 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="islam5.jpeg" alt="Maulid"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#5</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>19 Sept 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="islam6.jpeg" alt="Maulid"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#6</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>19 Sept 2025</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. FOLDER KETAHANAN SEKOLAH -->
+                <div class="album-card" onclick="toggleAlbum('album-random1')">
+                    <div class="album-icon-box">
+                        <span class="material-symbols-outlined">folder</span>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Ketahanan Sekolah</h3>
+                        <p class="album-count">6 PHOTOS</p>
+                    </div>
+                    <span class="material-symbols-outlined album-arrow">chevron_right</span>
+                </div>
+                <div class="polaroid-grid album-content" id="album-random1" style="display: none;">
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="hansek 1.jpeg" alt="Hansek"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Before Adegan Sadis</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>20 Nov 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="hansek 2.jpeg" alt="Hansek"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#1</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>20 Nov 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="hansek1 (1).jpg" alt="Hansek"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#2</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>20 Nov 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="hansek1 (2).JPG" alt="Hansek"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#3</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>20 Nov 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="hansek3.JPG" alt="Hansek"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#4</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>20 Nov 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="hansek4.JPG" alt="Hansek"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#5</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>20 Nov 2025</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. FOLDER AFTER JALAN SEHAT -->
+                <div class="album-card" onclick="toggleAlbum('album-jalan')">
+                    <div class="album-icon-box">
+                        <span class="material-symbols-outlined">folder</span>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">After Jalan Sehat</h3>
+                        <p class="album-count">5 PHOTOS</p>
+                    </div>
+                    <span class="material-symbols-outlined album-arrow">chevron_right</span>
+                </div>
+                <div class="polaroid-grid album-content" id="album-jalan" style="display: none;">
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="17 agustus.jpeg" alt="Jalan Sehat"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">With Pak Hari #1</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>15 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="17 Agustus 2.jpeg" alt="Jalan Sehat"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#2</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>15 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="17 agustus 3.jpeg" alt="Jalan Sehat"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#3</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>15 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="17 agustus 4.jpeg" alt="Jalan Sehat"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#4</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>15 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="misteriboxhadiah.jpg" alt="Jalan Sehat"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Misteri Box Katanya #5</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>15 Aug 2025</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 5. FOLDER HARI PRAMUKA -->
+                <div class="album-card" onclick="toggleAlbum('album-pramuka')">
+                    <div class="album-icon-box">
+                        <span class="material-symbols-outlined">folder</span>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Hari Pramuka</h3>
+                        <p class="album-count">9 PHOTOS</p>
+                    </div>
+                    <span class="material-symbols-outlined album-arrow">chevron_right</span>
+                </div>
+                <div class="polaroid-grid album-content" id="album-pramuka" style="display: none;">
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="Hari Pramuka.jpg" alt="Pramuka"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">With Manuk #1 </p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>14 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="scoutgrils.jpeg" alt="Pramuka"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Girly Scout #2</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>14 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="scoutgrils2.jpeg" alt="Pramuka"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Girly Scout #3</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>14 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="scoutgrils3.jpeg" alt="Pramuka"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Girly Scout #4</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>14 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="manuk2.jpeg" alt="Pramuka"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#5</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>14 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="manuk4.jpeg" alt="Pramuka"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#6</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>14 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="manuk 5.jpeg" alt="Pramuka"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#7</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>14 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="manuk 6.jpeg" alt="Pramuka"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#8</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>14 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="manuk 7.jpeg" alt="Pramuka"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#9</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>14 Aug 2025</span></div>
+                        </div>
+                    </div>
+                </div>
+                    
+                <!-- 6. FOLDER UPACARA KEMERDEKAAN -->
+                <div class="album-card" onclick="toggleAlbum('album-upacara17')">
+                    <div class="album-icon-box">
+                        <span class="material-symbols-outlined">folder</span>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Upacara Kemerdekaan</h3>
+                        <p class="album-count">4 PHOTOS</p>
+                    </div>
+                    <span class="material-symbols-outlined album-arrow">chevron_right</span>
+                </div>
+                <div class="polaroid-grid album-content" id="album-upacara17" style="display: none;">
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="upacara17an.jpeg" alt="Kemerdekaan"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#1</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>17 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="upacara17an1.jpeg" alt="Kemerdekaan"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#2</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>17 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="upacara17an2.jpeg" alt="Kemerdekaan"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#3</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>17 Aug 2025</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="upacara17an3.jpeg" alt="Kemerdekaan"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">#4</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>17 Aug 2025</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- SEMESTER 2 -->
+            <!-- ========================================= -->
+            <div id="container-Semester 2">
+                <div class="semester-divider">
+                    <h2>Semester 2</h2>
+                    <div class="line"></div>
+                </div>
+
+                <!-- 1. FOLDER BUKA BERSAMA -->
+                <div class="album-card" onclick="toggleAlbum('album-ramadhan')">
+                    <div class="album-icon-box">
+                        <span class="material-symbols-outlined">folder</span>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Buka Bersama</h3>
+                        <p class="album-count">7 PHOTOS</p>
+                    </div>
+                    <span class="material-symbols-outlined album-arrow">chevron_right</span>
+                </div>
+                <div class="polaroid-grid album-content" id="album-ramadhan" style="display: none;">
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="bukber1.jpeg" alt="Bukber"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">WS Imam Bonjol kala itu #1 </p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>4 Maret 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="bukber2.jpeg" alt="Bukber"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">WS Imam Bonjol kala itu #2 </p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>4 Maret 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="bukber3.jpeg" alt="Bukber"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">WS Imam Bonjol kala itu #3 </p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>4 Maret 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="bukber4.jpeg" alt="Bukber"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">WS Imam Bonjol kala itu #4 </p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>4 Maret 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="bukber5.jpeg" alt="Bukber"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">WS Imam Bonjol kala itu #5 </p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>4 Maret 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="bukber6.jpeg" alt="Bukber"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">WS Imam Bonjol kala itu #6 </p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>4 Maret 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="bukber 7.jpeg" alt="Bukber"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">WS Imam Bonjol kala itu #7 </p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>4 Maret 2026</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. FOLDER PESANTREN KILAT -->
+                <div class="album-card" onclick="toggleAlbum('album-islam')">
+                    <div class="album-icon-box">
+                        <span class="material-symbols-outlined">folder</span>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Pesantren Kilat</h3>
+                        <p class="album-count">3 PHOTOS</p>
+                    </div>
+                    <span class="material-symbols-outlined album-arrow">chevron_right</span>
+                </div>
+                <div class="polaroid-grid album-content" id="album-islam" style="display: none;">
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="fotbar islam.jpeg" alt="Pesantren"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Satu-satunya foto yang terselamatkan</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>12 Mar 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="fotbarislamboy1.jpeg" alt="Pesantren"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">boys #1</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>12 Mar 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="fotbarislamboy2.jpeg" alt="Pesantren"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">boys #2</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>12 Mar 2026</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. FOLDER HARI KARTINI -->
+                <div class="album-card" onclick="toggleAlbum('album-kartini')">
+                    <div class="album-icon-box">
+                        <span class="material-symbols-outlined">folder</span>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Hari Kartini</h3>
+                        <p class="album-count">1 PHOTOS</p>
+                    </div>
+                    <span class="material-symbols-outlined album-arrow">chevron_right</span>
+                </div>
+                <div class="polaroid-grid album-content" id="album-kartini" style="display: none;">
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="foto batik.jpeg" alt="Kartini"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Spesial Hari Kartini</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>21 April 2025</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. FOLDER PAGELARAN SENI -->
+                <div class="album-card" onclick="toggleAlbum('album-pagelaran')">
+                    <div class="album-icon-box">
+                        <span class="material-symbols-outlined">folder</span>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Pagelaran Seni</h3>
+                        <p class="album-count">8 PHOTOS</p>
+                    </div>
+                    <span class="material-symbols-outlined album-arrow">chevron_right</span>
+                </div>
+                <div class="polaroid-grid album-content" id="album-pagelaran" style="display: none;">
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="pagelaran2.jpeg" alt="Pagelaran"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Pagelaran kecil-kecilan #1</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>12 Mei 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="pagelaran .jpeg" alt="Pagelaran"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Pagelaran kecil-kecilan #2 </p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>12 Mei 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="Pagelaran1.jpeg" alt="Pagelaran"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Pagelaran kecil-kecilan #3</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>12 Mei 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="pagelaran3.jpeg" alt="Pagelaran"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Pagelaran kecil-kecilan #4</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>12 Mei 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="narikelompok1.jpeg" alt="Pagelaran"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Tari Badarawuhi by Kelompok 1 #BALEKNOOO</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>12 Mei 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="narikelompok2.jpeg" alt="Pagelaran"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Tari Prajurit Ksatria by Kelompok 2 #KSATRIA KSATRIA KSATRIA</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>12 Mei 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-left">
+                        <div class="polaroid-image"><img src="narikelompok3.jpeg" alt="Pagelaran"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Tari Betawi by Kelompok 3 #ONDEL-ONDELL IMUT</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>12 Mei 2026</span></div>
+                        </div>
+                    </div>
+                    <div class="polaroid-card rotate-right">
+                        <div class="polaroid-image"><img src="narikelompok4.jpeg" alt="Pagelaran"></div>
+                        <div class="polaroid-info">
+                            <p class="polaroid-caption">Tari Ramayana by Kelompok 4 #KICAH CINTA SINTA N RAMA</p>
+                            <div class="polaroid-meta"><span>MEMORIES</span><span>12 Mei 2026</span></div>
+                        </div>
+                    </div>
+                </div>
+                    
+            </div>
+                
+        </main>
+    </div>
+
+    <!-- MODAL FULLSCREEN -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal" onclick="document.getElementById('imageModal').style.display='none'">&times;</span>
+        <img class="modal-content" id="imgFull">
+        <div id="caption"></div>
+    </div>
+
+    <script src="webbb.js"></script>
+</body>
+</html>

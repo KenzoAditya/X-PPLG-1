@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randomizer - X PPLG 1</title>
+    
+    <link rel="stylesheet" href="webbbbb.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFF6F6">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR NAVIGASI (Total 8 Menu) -->
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item" data-tooltip="Home">
+                    <span class="material-symbols-outlined">home</span>
+                </a>
+                <a href="memoire.html" class="nav-item" data-tooltip="Memories">
+                    <span class="material-symbols-outlined">photo_camera</span>
+                </a>
+                <a href="news.html" class="nav-item" data-tooltip="News">
+                    <span class="material-symbols-outlined">campaign</span>
+                </a>
+                <a href="schedule.html" class="nav-item" data-tooltip="Schedule">
+                    <span class="material-symbols-outlined">calendar_today</span>
+                </a>
+                <a href="member.html" class="nav-item" data-tooltip="Member">
+                    <span class="material-symbols-outlined">group</span>
+                </a>
+                <a href="randomizer.html" class="nav-item active" data-tooltip="Randomizer">
+                    <span class="material-symbols-outlined">casino</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <main class="main-content" id="mainArea">
+            
+            <!-- HEADER HALAMAN -->
+            <div class="memories-header-container" style="text-align: center; flex-direction: column; margin-bottom: 40px;">
+                <h1 class="memories-title" style="font-style: italic; color: #c9184a;">Randomizer & Spin Wheel</h1>
+                <p class="memories-subtitle" style="font-style: italic; color: #ff8fa3;">Divide groups or pick a lucky winner fairly.</p>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 1. BAGIAN RANDOM GROUP GENERATOR           -->
+            <!-- ========================================== -->
+            <section class="randomizer-section">
+                <div class="section-title-flex">
+                    <span class="material-symbols-outlined icon-accent">group</span>
+                    <h2>Random Group Generator</h2>
+                </div>
+
+                <!-- Wadah Kontrol Putih (Kapsul Memanjang) -->
+                <div class="generator-controls">
+                    
+                    <!-- Pengaturan Ukuran Kelompok -->
+                    <div class="control-group">
+                        <label>Group Size</label>
+                        <div class="range-wrapper">
+                            <input type="range" id="groupSizeInput" min="2" max="10" value="4" oninput="updateGroupSizeLabel(this.value)">
+                            <span class="range-value" id="groupSizeLabel">4</span>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Mode Logika -->
+                    <div class="control-group">
+                        <label>Logic Mode</label>
+                        <div class="toggle-wrapper">
+                            <button id="btnMixed" class="toggle-btn active" onclick="setLogicMode('mixed')">MIXED</button>
+                            <button id="btnSeparated" class="toggle-btn" onclick="setLogicMode('separated')">BY GENDER</button>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi -->
+                    <div class="action-buttons">
+                        <button class="btn-generate" onclick="generateGroups()">
+                            <span class="material-symbols-outlined">shuffle</span> GENERATE
+                        </button>
+                        <button id="btnResetGroups" class="btn-reset-small" onclick="resetGroups()" style="display: none;">
+                            <span class="material-symbols-outlined">delete</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tempat Output Kelompok (Akan Muncul Otomatis via JS) -->
+                <div id="groupsOutput" class="groups-grid"></div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 2. BAGIAN SPIN WHEEL INTERAKTIF            -->
+            <!-- ========================================== -->
+            <section class="randomizer-section">
+                <div class="section-title-flex">
+                    <span class="material-symbols-outlined icon-accent">autorenew</span>
+                    <h2>Interactive Spin Wheel</h2>
+                </div>
+
+                <div class="glass-card p-30 flex-col-center">
+                    
+                    <!-- Info Sisa Peserta -->
+                    <div class="wheel-info">
+                        <div class="pool-label">
+                            <span class="material-symbols-outlined">group</span> REMAINING IN POOL
+                        </div>
+                        <p class="pool-count"><span id="activePoolCount">36</span> <span class="pool-total">/ 36</span></p>
+                    </div>
+
+                    <!-- Wadah Roda Putar -->
+                    <div class="wheel-container">
+                        <div class="wheel-pointer"></div>
+                        <div id="spinWheel" class="wheel">
+                            <div class="wheel-center">
+                                <span class="material-symbols-outlined" id="wheelCenterIcon">emoji_events</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Putar & Reset Roda -->
+                    <div class="wheel-actions">
+                        <button id="btnSpin" class="btn-spin" onclick="spinWheel()">SPIN NOW</button>
+                        <button id="btnResetWheel" class="btn-reset" onclick="resetWheel()">
+                            <span class="material-symbols-outlined">autorenew</span>
+                        </button>
+                    </div>
+
+                    <!-- Pop-up Pemenang (Tersembunyi, Muncul setelah roda berhenti) -->
+                    <div id="winnerDisplay" class="winner-display" style="display: none;">
+                        <p class="winner-label">AND THE WINNER IS...</p>
+                        <h3 id="winnerName" class="winner-name">Nama Siswa</h3>
+                        <div class="winner-badge">
+                            <span id="winnerGender" class="badge-gender">Male</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- PANGGIL JAVASCRIPT -->
+    <script src="webbb.js"></script>
+</body>
+</html>

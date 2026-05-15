@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anggota Kelas - X PPLG 1</title>
+    
+    <link rel="stylesheet" href="webbbbb.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFF6F6">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item" data-tooltip="Beranda">
+                    <span class="material-symbols-outlined">home</span>
+                </a>
+                <a href="memoire.html" class="nav-item" data-tooltip="Galeri Memori">
+                    <span class="material-symbols-outlined">photo_camera</span>
+                </a>
+                <a href="news.html" class="nav-item" data-tooltip="Pengumuman">
+                    <span class="material-symbols-outlined">campaign</span>
+                </a>
+                <a href="schedule.html" class="nav-item" data-tooltip="Jadwal Kelas">
+                    <span class="material-symbols-outlined">calendar_today</span>
+                </a>
+                <a href="member.html" class="nav-item active" data-tooltip="Anggota Kelas">
+                    <span class="material-symbols-outlined">group</span>
+                </a>
+
+                 <a href="randomizer.html" class="nav-item" data-tooltip="Randomizer & Undian">
+                    <span class="material-symbols-outlined">casino</span>
+                </a>
+
+            </nav>
+        </aside>
+
+        <main class="main-content" id="mainArea">
+            
+            <div class="memories-header-container flex-col-center" style="margin-bottom: 50px;">
+                <div class="star-badge">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <h1 class="memories-title text-about">About X PPLG 1</h1>
+                <p class="memories-subtitle italic">"United in creativity, coding our future one line at a time."</p>
+            </div>
+
+            <section class="teacher-section">
+                <div class="teacher-header">
+                    <h2>Homeroom Teacher</h2>
+                    <div class="line-divider"></div>
+                </div>
+                
+                <div class="teacher-card">
+                    <div class="teacher-avatar">
+                        <span class="material-symbols-outlined">school</span>
+                    </div>
+                    <div class="teacher-info">
+                        <h3>Bp. Hari Seputro, S.Pd., M.T.</h3> <span class="teacher-role">WALI KELAS</span>
+                        <p class="teacher-bio">Membimbing dan mendampingi perjalanan X PPLG 1.</p>
+                    </div>
+                    <div class="circle-deco top-right"></div>
+                    <div class="circle-deco bottom-left"></div>
+                </div>
+            </section>
+
+            <section class="members-section">
+                <div class="members-header">
+                    <h2>Our Fellowship</h2>
+                    <p>The 36 pillars of X PPLG 1</p>
+                </div>
+
+                <div id="membersGrid" class="members-grid"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="webbb.js"></script>
+</body>
+</html>

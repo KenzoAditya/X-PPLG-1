@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Alfabet & Angka Rusia</title>
+    <style>
+        :root {
+            --primary: #0052a5;
+            --secondary: #d52b1e;
+            --light: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 { color: var(--primary); }
+        p { color: #666; margin-bottom: 30px; }
+
+        .tabs {
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background: #ccc;
+            margin: 5px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-bottom: 4px solid var(--secondary);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .char {
+            font-size: 40px;
+            font-weight: bold;
+            display: block;
+            color: #333;
+        }
+
+        .desc {
+            font-size: 14px;
+            color: #888;
+            margin-top: 5px;
+            text-transform: capitalize;
+        }
+
+        .phonetic {
+            font-size: 12px;
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <h1>Belajar Bahasa Rusia 🇷🇺</h1>
+    <p>Klik pada kartu untuk mendengarkan pengucapan</p>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showSection('alphabet')">Alfabet (Azbuka)</button>
+        <button class="tab-btn" onclick="showSection('numbers')">Angka (Tsifry)</button>
+    </div>
+
+    <!-- Bagian Alfabet -->
+    <div id="alphabet-section" class="grid-container">
+        <!-- Data akan diisi oleh JavaScript -->
+    </div>
+
+    <!-- Bagian Angka -->
+    <div id="numbers-section" class="grid-container hidden">
+        <!-- Data akan diisi oleh JavaScript -->
+    </div>
+
+    <script>
+        const alphabet = [
+            {ru: 'А', ph: 'a'}, {ru: 'Б', ph: 'be'}, {ru: 'В', ph: 've'}, {ru: 'Г', ph: 'ge'},
+            {ru: 'Д', ph: 'de'}, {ru: 'Е', ph: 'ye'}, {ru: 'Ё', ph: 'yo'}, {ru: 'Ж', ph: 'zhe'},
+            {ru: 'З', ph: 'ze'}, {ru: 'И', ph: 'i'}, {ru: 'Й', ph: 'i-kratkoye'}, {ru: 'К', ph: 'ka'},
+            {ru: 'Л', ph: 'el'}, {ru: 'М', ph: 'em'}, {ru: 'Н', ph: 'en'}, {ru: 'О', ph: 'o'},
+            {ru: 'П', ph: 'pe'}, {ru: 'Р', ph: 'er'}, {ru: 'С', ph: 'es'}, {ru: 'Т', ph: 'te'},
+            {ru: 'У', ph: 'u'}, {ru: 'Ф', ph: 'ef'}, {ru: 'Х', ph: 'kha'}, {ru: 'Ц', ph: 'tse'},
+            {ru: 'Ч', ph: 'che'}, {ru: 'Ш', ph: 'sha'}, {ru: 'Щ', ph: 'shcha'}, {ru: 'Ъ', ph: 'tverdiy znak'},
+            {ru: 'Ы', ph: 'yery'}, {ru: 'Ь', ph: 'myagkiy znak'}, {ru: 'Э', ph: 'e'}, {ru: 'Ю', ph: 'yu'}, {ru: 'Я', ph: 'ya'}
+        ];
+
+        const numbers = [
+            {ru: '0', word: 'Ноль', ph: 'Nol'},
+            {ru: '1', word: 'Один', ph: 'Odin'},
+            {ru: '2', word: 'Два', ph: 'Dva'},
+            {ru: '3', word: 'Три', ph: 'Tri'},
+            {ru: '4', word: 'Четыре', ph: 'Chetyre'},
+            {ru: '5', word: 'Пять', ph: 'Pyat'},
+            {ru: '6', word: 'Шесть', ph: 'Shest'},
+            {ru: '7', word: 'Семь', ph: 'Sem'},
+            {ru: '8', word: 'Восемь', ph: 'Vosem'},
+            {ru: '9', word: 'Девять', ph: 'Devyat'},
+            {ru: '10', word: 'Десять', ph: 'Desyat'}
+        ];
+
+        function createCards() {
+            const alphaContainer = document.getElementById('alphabet-section');
+            const numContainer = document.getElementById('numbers-section');
+
+            // Render Alfabet
+            alphabet.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => speak(item.ru);
+                card.innerHTML = `
+                    <span class="char">${item.ru}</span>
+                    <span class="phonetic">[${item.ph}]</span>
+                `;
+                alphaContainer.appendChild(card);
+            });
+
+            // Render Angka
+            numbers.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => speak(item.word);
+                card.innerHTML = `
+                    <span class="char">${item.ru}</span>
+                    <span class="desc">${item.word}</span>
+                    <span class="phonetic">${item.ph}</span>
+                `;
+                numContainer.appendChild(card);
+            });
+        }
+
+        function speak(text) {
+            // Membatalkan suara yang sedang berjalan agar tidak tumpang tindih
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ru-RU'; // Set bahasa ke Rusia
+            utterance.rate = 0.8;    // Sedikit lebih lambat agar jelas
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function showSection(section) {
+            document.getElementById('alphabet-section').classList.add('hidden');
+            document.getElementById('numbers-section').classList.add('hidden');
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            if(section === 'alphabet') {
+                document.getElementById('alphabet-section').classList.remove('hidden');
+                event.currentTarget.classList.add('active');
+            } else {
+                document.getElementById('numbers-section').classList.remove('hidden');
+                event.currentTarget.classList.add('active');
+            }
+        }
+
+        // Inisialisasi kartu saat halaman dimuat
+        createCards();
+    </script>
+</body>
+</html>

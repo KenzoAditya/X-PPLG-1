@@ -1,0 +1,1832 @@
+/* ========================================= */
+/* ===== 1. RESET & PENGATURAN UMUM ======== */
+/* ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: #FFF6F6;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* ========================================= */
+/* ===== 2. SIDEBAR & NAVIGASI (DESKTOP) === */
+/* ========================================= */
+.sidebar {
+    width: 90px;
+    background-color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px; /* Memberi jarak agar menu beranda di atas tidak menabrak layar */
+    padding-bottom: 30px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.03);
+    z-index: 10;
+}
+
+/* Menyembunyikan Logo secara keseluruhan */
+.logo {
+    display: none !important;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    align-items: center;
+}
+
+.nav-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    color: #F87171;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-item .material-symbols-outlined {
+    font-size: 28px;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-item.active { background-color: #FEE2E2; color: #c9184a; }
+.nav-item:hover { background-color: #FEF2F2; color: #c9184a; }
+
+/* ========================================= */
+/* ===== 3. KONTEN UTAMA (MAIN) ============ */
+/* ========================================= */
+.main-content {
+    flex: 1;
+    padding: 40px 60px;
+    overflow-y: auto;
+    background-color: #FFF6F6;
+}
+
+/* ===== HEADER ===== */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.subtitle {
+    opacity: 0.49; 
+    color: #FF637E; 
+    font-size: 16px; 
+    font-weight: 700; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.title-container {
+    font-size: 45px; 
+    font-family: 'Libre Caslon Text', serif;
+}
+
+.title-italic { color: #A50036; font-style: italic; font-weight: 600; }
+.title-bold { color: #A50036; font-weight: 700; }
+
+.header-right {
+    display: flex;
+    gap: 40px;
+}
+
+.info-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.info-label {
+    opacity: 0.49; 
+    color: #FF637E; 
+    font-size: 14px; 
+    font-weight: 700; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.info-value {
+    color: #FF637E;
+    font-size: 20px;
+    font-family: 'Libre Caslon Text', serif;
+    font-style: italic;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+/* ========================================= */
+/* ===== 4. GALERI 3D CAROUSEL ============= */
+/* ========================================= */
+.gallery-container {
+    position: relative;
+    width: 100%;
+    height: 400px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-top: 40px;
+}
+
+.gallery-item {
+    position: absolute;
+    width: 250px; 
+    height: 350px;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.5s ease-in-out; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pos-1 { transform: translateX(-120%) scale(0.7); opacity: 0.4; z-index: 1; }
+.pos-2 { transform: translateX(-60%) scale(0.85); opacity: 0.8; z-index: 2; }
+.pos-3 { transform: translateX(0) scale(1); opacity: 1; z-index: 3; box-shadow: 0 15px 25px rgba(0,0,0,0.3); }
+.pos-4 { transform: translateX(60%) scale(0.85); opacity: 0.8; z-index: 2; }
+.pos-5 { transform: translateX(120%) scale(0.7); opacity: 0.4; z-index: 1; }
+
+/* ========================================= */
+/* ===== 5. BREAKING NEWS SECTION ========== */
+/* ========================================= */
+.breaking-news-section {
+    width: 100%;
+    margin-top: 20px;
+    padding-bottom: 20px;
+}
+
+.news-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 15px;
+}
+
+.news-title {
+    color: #A50036;
+    font-size: 32px;
+    font-family: 'Libre Caslon Text', serif;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.news-view-all {
+    color: #FF637E;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 700;
+    opacity: 0.8;
+    margin-bottom: 5px; /* Menyelaraskan teks dengan judul */
+}
+
+.news-card {
+    background-color: #FFE4E8; /* Latar pink muda */
+    border-radius: 20px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.news-icon-bg {
+    background-color: white;
+    padding: 15px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.news-icon {
+    color: #E63946; /* Ikon warna merah terang */
+    font-size: 32px;
+}
+
+.news-card-title {
+    color: #A50036;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.news-card-desc {
+    color: #c9184a;
+    font-size: 14px;
+    opacity: 0.8;
+    line-height: 1.5;
+}
+
+
+
+/* ========================================= */
+/* ===== 6. MEMOIRE: GALERI POLAROID ======= */
+/* ========================================= */
+.memories-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.memories-title {
+    color: #A50036;
+    font-size: 36px;
+    font-family: 'Libre Caslon Text', serif;
+    font-style: italic;
+    font-weight: 700;
+}
+
+.memories-subtitle {
+    color: #FF637E;
+    opacity: 0.7;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.btn-add-memory {
+    background-color: #c9184a;
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(201, 24, 74, 0.3);
+    transition: transform 0.3s;
+}
+
+.btn-add-memory:hover { transform: scale(1.1); }
+
+.semester-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.semester-divider h2 {
+    color: #A50036;
+    font-family: 'Libre Caslon Text', serif;
+    font-style: italic;
+    font-size: 24px;
+}
+
+.semester-divider .line {
+    flex: 1;
+    height: 1px;
+    background-color: #FFD1D9;
+}
+
+.polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+.polaroid-card {
+    background-color: white;
+    padding: 15px;
+    padding-bottom: 25px;
+    border-radius: 4px;
+    border: 1px solid #FFF0F2;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.rotate-left { transform: rotate(-3deg); }
+.rotate-right { transform: rotate(3deg); }
+
+.polaroid-card:hover {
+    transform: rotate(0deg) scale(1.05);
+    z-index: 5;
+    box-shadow: 0 15px 35px rgba(201, 24, 74, 0.15);
+}
+
+.polaroid-image {
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    background-color: #f8f9fa;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.polaroid-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.btn-delete {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #ef233c;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    opacity: 0; 
+    transition: 0.3s;
+}
+
+.btn-delete .material-symbols-outlined { font-size: 16px; }
+.polaroid-card:hover .btn-delete { opacity: 1; }
+.btn-delete:hover { background-color: #ef233c; color: white; }
+
+.polaroid-caption {
+    font-family: 'Libre Caslon Text', serif;
+    font-style: italic;
+    color: #333;
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.polaroid-meta {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #FFF0F2;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #FF637E;
+    font-weight: 700;
+}
+
+
+/* ========================================= */
+/* ===== 8. MODAL FOTO FULLSCREEN ========== */
+/* ========================================= */
+.modal {
+    display: none; /* Disembunyikan sampai foto diklik */
+    position: fixed;
+    z-index: 1000; /* Pastikan selalu paling atas */
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); /* Latar belakang hitam transparan */
+    backdrop-filter: blur(5px); /* Efek blur estetik di belakang foto */
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 75vh; /* Membatasi tinggi agar tidak kepotong di layar */
+    border-radius: 10px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+    animation: zoomIn 0.3s ease; /* Animasi membesar */
+}
+
+#caption {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: white;
+    padding: 20px 0;
+    font-family: 'Libre Caslon Text', serif;
+    font-style: italic;
+    font-size: 20px;
+    animation: zoomIn 0.3s ease;
+}
+
+/* Tombol Silang (Close) */
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    color: #FF637E;
+}
+
+/* Efek Kursor pada Gambar Polaroid */
+.polaroid-image img {
+    cursor: pointer; /* Kursor berubah jadi jari menunjuk */
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Modal Responsif di HP */
+@media (max-width: 768px) {
+    .close-modal { right: 20px; top: 10px; }
+    .modal-content { max-width: 95%; max-height: 70vh; }
+}
+
+/* ========================================= */
+/* ===== 9. MODAL TAMBAH FOTO (FORM) ======= */
+/* ========================================= */
+.add-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    backdrop-filter: blur(4px); /* Efek blur di belakang form */
+}
+
+.add-modal-content {
+    background-color: white;
+    margin: 5vh auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: zoomIn 0.3s ease;
+    
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.close-add-modal {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #FF637E;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.add-modal-title {
+    color: #A50036;
+    font-family: 'Libre Caslon Text', serif;
+    font-style: italic;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    color: #FF637E;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #FFF0F2;
+    background-color: #fcfcfc;
+    border-radius: 10px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    outline: none;
+    color: #333;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: #FF637E;
+}
+
+.form-group textarea {
+    height: 80px;
+    resize: none;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: #f94144;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(249, 65, 68, 0.3);
+}
+
+.btn-submit:hover {
+    background-color: #c9184a;
+}
+
+
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: 70px;
+        flex-direction: row;
+        justify-content: center;
+        padding: 0;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .nav-menu {
+        flex-direction: row;
+        justify-content: space-around;
+        height: 100%;
+        width: 100%;
+        gap: 0;
+    }
+    
+    .nav-item {
+        width: auto;
+        height: 100%;
+        flex: 1;
+        border-radius: 0; 
+        background-color: transparent !important;
+    }
+    
+    .nav-item.active .material-symbols-outlined {
+        background-color: #FEE2E2;
+        padding: 6px 18px;
+        border-radius: 20px;
+    }
+    
+    .main-content {
+        padding: 20px;
+        padding-bottom: 90px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .header-right {
+        gap: 20px;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .gallery-container {
+        height: 320px;
+    }
+
+    .gallery-item {
+        width: 180px; 
+        height: 260px;
+    }
+
+    .breaking-news {
+        font-size: 32px;
+        text-align: center;
+    }
+}
+
+/* ========================================= */
+/* ===== 10. DESAIN ALBUM / FOLDER BARU ==== */
+/* ========================================= */
+.album-card {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border: 1px solid #FFF0F2;
+    border-radius: 20px;
+    padding: 15px 25px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: all 0.3s ease;
+}
+
+.album-card:hover {
+    box-shadow: 0 8px 25px rgba(201, 24, 74, 0.1);
+    transform: translateY(-2px);
+}
+
+.album-icon-box {
+    background-color: #FFE4E8;
+    color: #c9184a;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 20px;
+}
+
+.album-icon-box .material-symbols-outlined {
+    font-size: 28px;
+}
+
+.album-info {
+    flex: 1;
+}
+
+.album-title {
+    color: #1a1a1a;
+    font-family: 'Libre Caslon Text', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.album-count {
+    color: #FF637E;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.album-arrow {
+    color: #FF637E;
+    transition: transform 0.3s ease;
+}
+
+/* Animasi Panah saat Folder Terbuka */
+.album-card.open .album-arrow {
+    transform: rotate(90deg);
+}
+
+.album-content {
+    margin-bottom: 40px;
+    padding-top: 10px;
+}
+
+/* ========================================= */
+/* ===== DESAIN ALBUM / FOLDER BARU ======== */
+/* ========================================= */
+.album-card {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border: 1px solid #FFF0F2;
+    border-radius: 20px;
+    padding: 15px 25px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: all 0.3s ease;
+}
+
+.album-card:hover {
+    box-shadow: 0 8px 25px rgba(201, 24, 74, 0.1);
+    transform: translateY(-2px);
+}
+
+.album-icon-box {
+    background-color: #FFE4E8;
+    color: #c9184a;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 20px;
+}
+
+.album-icon-box .material-symbols-outlined {
+    font-size: 28px;
+}
+
+.album-info {
+    flex: 1;
+}
+
+.album-title {
+    color: #1a1a1a;
+    font-family: 'Libre Caslon Text', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.album-count {
+    color: #FF637E;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.album-arrow {
+    color: #FF637E;
+    transition: transform 0.3s ease;
+}
+
+/* Animasi Panah saat Folder Terbuka */
+.album-card.open .album-arrow {
+    transform: rotate(90deg);
+}
+
+.album-content {
+    margin-bottom: 40px;
+    padding-top: 10px;
+}
+
+
+/* ========================================= */
+/* =========== TOOLTIP NAVIGASI ============ */
+/* ========================================= */
+
+.nav-item {
+    position: relative; 
+}
+
+/* Kotak Teks Tooltip */
+.nav-item::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 100%; /* Muncul di sebelah kanan ikon */
+    top: 50%;
+    transform: translateY(-50%) translateX(10px);
+    background-color: #c9184a; /* Warna merah tema web-mu */
+    color: white;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    font-family: 'Lato', sans-serif;
+    white-space: nowrap;
+    opacity: 0; /* Awalnya disembunyikan */
+    visibility: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(201, 24, 74, 0.2);
+    pointer-events: none; 
+    z-index: 1000;
+}
+
+/* Panah Segitiga Kecil Tooltip */
+.nav-item::before {
+    content: '';
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%) translateX(2px);
+    border-width: 6px;
+    border-style: solid;
+    border-color: transparent #c9184a transparent transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+/* Efek Muncul Saat Di-hover / Diklik */
+.nav-item:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(15px); /* Bergerak mulus ke kanan */
+}
+
+.nav-item:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(3px);
+}
+
+/* ========================================= */
+/* ======= DESAIN HALAMAN NEWS / BERITA ==== */
+/* ========================================= */
+
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.news-card {
+    display: flex;
+    gap: 20px;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    transition: all 0.3s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(201, 24, 74, 0.05);
+}
+
+/* Kotak Ikon Toa */
+.news-icon-box {
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.news-icon-box .material-symbols-outlined {
+    font-size: 28px;
+    font-variation-settings: 'wght' 600, 'FILL' 0;
+}
+
+/* Warna Kotak Ikon (Tailwind Converter) */
+.bg-info { background-color: #dbeafe; color: #2563eb; } /* Biru */
+.bg-assignment { background-color: #ffedd5; color: #ea580c; } /* Oranye */
+
+/* Konten Teks */
+.news-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.news-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.news-badge {
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+/* Warna Badge */
+.badge-info { background-color: #eff6ff; color: #3b82f6; }
+.badge-assignment { background-color: #fff7ed; color: #f97316; }
+
+.news-date {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.news-title {
+    font-family: 'Libre Caslon Text', serif;
+    font-size: 24px;
+    color: #1e293b;
+    margin: 0;
+}
+
+.news-desc {
+    font-size: 15px;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre-wrap; /* Agar spasi/enter terbaca otomatis */
+}
+
+/* Responsif untuk HP */
+@media screen and (max-width: 768px) {
+    .news-card {
+        flex-direction: column;
+        padding: 20px;
+    }
+}
+
+/* ========================================= */
+/* ====== MODAL POP-UP NEWS FULLSCREEN ===== */
+/* ========================================= */
+
+.clickable-card {
+    cursor: pointer; /* Mengubah kursor jadi tangan saat menyorot berita */
+}
+
+.news-modal {
+    display: none; /* Disembunyikan dulu */
+    position: fixed;
+    z-index: 9999; /* Muncul paling depan */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Gelap transparan */
+    backdrop-filter: blur(5px); /* Efek kaca */
+    align-items: center;
+    justify-content: center;
+}
+
+
+.news-modal-content {
+    background-color: #fff;
+    margin: auto;
+    padding: 40px;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 650px;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    animation: slideUpNews 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.close-news-modal {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: #94a3b8;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.close-news-modal:hover {
+    color: #c9184a; /* Jadi merah kalau disorot */
+}
+
+.news-modal-header {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.news-modal-body {
+    font-size: 16px;
+    color: #475569;
+    line-height: 1.8;
+    white-space: pre-wrap; /* Enter/paragraf terbaca otomatis */
+}
+
+/* Animasi Muncul Mulus */
+@keyframes slideUpNews {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@media screen and (max-width: 768px) {
+    .news-modal-content {
+        padding: 25px;
+    }
+}
+
+/* Responsif untuk HP */
+
+/* ========================================= */
+/* ====== DESAIN HEADER BREAKING NEWS ====== */
+/* ========================================= */
+
+/* Wadah yang bikin sejajar kiri & kanan */
+.section-header-flex {
+    display: flex;
+    justify-content: space-between; /* Judul ke kiri, View All ke kanan */
+    align-items: center;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+/* Desain Judul "Breaking News" */
+.section-title {
+    font-family: 'Libre Caslon Text', serif; /* Font elegan */
+    font-size: 28px;
+    color: #c9184a; /* Merah gelap persis di gambar */
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.section-title em {
+    font-weight: 700;
+    font-style: italic;
+}
+
+/* Desain Tombol "View All" */
+.view-all-link {
+    display: flex;
+    align-items: center;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ff4d6d; /* Warna pink cerah */
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Efek saat tombol View All disorot mouse */
+.view-all-link:hover {
+    color: #c9184a; /* Berubah jadi merah gelap */
+    transform: translateX(3px); /* Geser dikit ke kanan biar estetik */
+}
+
+
+/* ========================================= */
+/* ======= DESAIN HALAMAN JADWAL KELAS ===== */
+/* ========================================= */
+
+/* Wadah Putih Pembungkus Tab */
+.schedule-tabs-wrapper {
+    display: flex;
+    justify-content: center;
+    background-color: #ffffff;
+    border-radius: 40px; /* Bikin melengkung banget kayak kapsul */
+    padding: 6px;
+    margin-top: 30px;
+    width: fit-content;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    border: 1px solid #fdf2f8;
+}
+
+.tab-btn {
+    padding: 14px 30px;
+    border: none;
+    background: transparent;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fda4af; /* Pink muda */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 130px;
+}
+
+.tab-btn.active {
+    background-color: #f43f5e; /* Merah cerah */
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
+}
+
+.tab-btn:hover:not(.active) {
+    color: #f43f5e;
+}
+
+/* Pemilih Minggu MBG */
+.week-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.week-label {
+    font-size: 11px;
+    color: #fda4af;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.week-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    font-weight: 800;
+    cursor: pointer;
+    background-color: #fff1f2;
+    color: #fda4af;
+    transition: all 0.2s;
+}
+
+.week-btn.active {
+    background-color: #f43f5e;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(244, 63, 94, 0.3);
+}
+
+/* Grid Kartu Senin - Jumat */
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr); 
+    gap: 20px;
+    margin-top: 35px;
+}
+
+@media screen and (min-width: 768px) {
+    .schedule-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media screen and (min-width: 1100px) {
+    .schedule-grid { grid-template-columns: repeat(5, 1fr); }
+}
+
+.schedule-card {
+    background-color: #ffffff;
+    border-radius: 30px;
+    padding: 30px 25px;
+    box-shadow: 0 10px 30px rgba(201, 24, 74, 0.04);
+    transition: transform 0.3s ease;
+}
+
+.schedule-card:hover {
+    transform: translateY(-5px);
+}
+
+.schedule-day-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Libre Caslon Text', serif;
+    font-size: 24px;
+    color: #c9184a;
+    font-weight: 700;
+    font-style: italic;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.schedule-day-title span {
+    color: #fda4af; /* Ikon kalender warna pink pudar */
+    font-size: 22px;
+}
+
+/* 1. DESAIN KONTEN LESSONS */
+.lesson-item { margin-bottom: 22px; }
+.lesson-time { font-size: 11px; font-weight: 600; color: #fda4af; display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.lesson-time span { font-size: 13px !important; }
+.lesson-subject { font-size: 16px; font-weight: 700; color: #1e293b; }
+
+/* 2. DESAIN KONTEN PIKET */
+.piket-pj { background-color: #ecfdf5; padding: 12px 16px; border-radius: 12px; margin-bottom: 25px; }
+.piket-label { font-size: 10px; color: #10b981; font-weight: 800; letter-spacing: 1px; margin-bottom: 4px; }
+.piket-name { font-weight: 700; color: #064e3b; font-size: 15px; }
+.piket-members-title { font-size: 10px; color: #fda4af; font-weight: 800; letter-spacing: 1px; border-bottom: 1px solid #fdf2f8; padding-bottom: 8px; margin-bottom: 15px; }
+.piket-member { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #64748b; margin-bottom: 12px; font-weight: 500; }
+.dot-piket { width: 6px; height: 6px; background-color: #fda4af; border-radius: 50%; }
+
+/* 3. DESAIN KONTEN MBG */
+.mbg-title { font-size: 11px; color: #f43f5e; font-weight: 800; letter-spacing: 1px; margin-bottom: 18px; }
+.mbg-member { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #1e293b; margin-bottom: 15px; font-weight: 600; }
+.dot-mbg-cowo { width: 8px; height: 8px; background-color: #93c5fd; border-radius: 50%; }
+.dot-mbg-cewe { width: 8px; height: 8px; background-color: #fca5a5; border-radius: 50%; }
+.mbg-tag { background-color: #fff1f2; color: #f43f5e; font-size: 10px; font-weight: 800; text-align: center; padding: 10px; border-radius: 10px; margin-top: 30px; font-style: italic; letter-spacing: 0.5px; }
+
+
+
+/* ========================================= */
+/* ======= DESAIN TOMBOL UPACARA MODE ====== */
+/* ========================================= */
+.upacara-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.upacara-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1px solid #f1f5f9;
+    background-color: #ffffff;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Saat mode upacara nyala */
+.upacara-btn.active {
+    background-color: #f43f5e;
+    color: #ffffff;
+    border-color: #e11d48;
+    box-shadow: 0 4px 10px rgba(244, 63, 94, 0.3);
+}
+
+.upacara-btn .icon-flag {
+    font-size: 16px;
+}
+
+/* Animasi loncat saat aktif */
+.upacara-btn.active .icon-flag {
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+    50% { transform: none; animation-timing-function: cubic-bezier(0,0,0.2,1); }
+}
+
+/* ========================================= */
+/* ======= DESAIN TOMBOL UPACARA MODE ====== */
+/* ========================================= */
+.upacara-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.upacara-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px; /* Dibuat sedikit lebih tebal & lebar */
+    border-radius: 50px;
+    border: none; /* Menghilangkan garis pinggir agar lebih modern */
+    background-color: #ffffff;
+    color: #94a3b8; /* Warna teks abu-abu saat mati */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); /* Bayangan tipis saat mati */
+}
+
+/* Efek saat didekati kursor (Hover) tapi belum diklik */
+.upacara-btn:hover:not(.active) {
+    background-color: #fff1f2;
+    color: #f43f5e;
+}
+
+/* Saat mode upacara NYALA (Sesuai gambar!) */
+.upacara-btn.active {
+    background-color: #f43f5e; /* Warna merah cerah solid */
+    color: #ffffff; /* Teks putih */
+    box-shadow: 0 6px 15px rgba(244, 63, 94, 0.35); /* Bayangan merah bercahaya */
+}
+
+/* Pengaturan Ikon Bendera */
+.upacara-btn .icon-flag {
+    font-size: 18px;
+    font-variation-settings: 'FILL' 0, 'wght' 600; /* Tipis outline saat mati */
+}
+
+/* Saat nyala, bendera jadi SOLID (Terisi) dan loncat-loncat halus */
+.upacara-btn.active .icon-flag {
+    font-variation-settings: 'FILL' 1, 'wght' 600; /* Bendera warna putih solid */
+    animation: bounce-flag 1s infinite;
+}
+
+/* Animasi khusus bendera */
+@keyframes bounce-flag {
+    0%, 100% { transform: translateY(-15%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+    50% { transform: none; animation-timing-function: cubic-bezier(0,0,0.2,1); }
+}
+
+/* ========================================= */
+/* ======= DESAIN TIMELINE & TOMBOL BARU === */
+/* ========================================= */
+
+/* Wadah untuk 2 Tombol (Upacara & Bakti) */
+.toggles-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.toggle-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 15px; /* Dibuat sedikit kotak membulat sesuai React-mu */
+    border: 1px solid #f1f5f9;
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.toggle-action-btn .icon-action { font-size: 16px; font-variation-settings: 'FILL' 0, 'wght' 600; }
+
+/* Warna Tombol Upacara (Merah/Pink) */
+.toggle-action-btn.upacara { color: #94a3b8; }
+.toggle-action-btn.upacara:hover:not(.active) { background-color: #fff1f2; color: #f43f5e; }
+.toggle-action-btn.upacara.active { background-color: #f43f5e; color: #ffffff; border-color: #e11d48; box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3); }
+
+/* Warna Tombol Bakti Kampus (Hijau Emerald) */
+.toggle-action-btn.bakti { color: #94a3b8; }
+.toggle-action-btn.bakti:hover:not(.active) { background-color: #ecfdf5; color: #10b981; }
+.toggle-action-btn.bakti.active { background-color: #10b981; color: #ffffff; border-color: #059669; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
+
+/* Animasi Ikon Saat Nyala */
+.toggle-action-btn.upacara.active .icon-action { animation: bounce-flag 1s infinite; font-variation-settings: 'FILL' 1, 'wght' 600;}
+.toggle-action-btn.bakti.active .icon-action { animation: pulse-trash 1.5s infinite; font-variation-settings: 'FILL' 1, 'wght' 600;}
+
+@keyframes bounce-flag {
+    0%, 100% { transform: translateY(-15%); }
+    50% { transform: none; }
+}
+@keyframes pulse-trash {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* --- GAYA TIMELINE UNTUK PELAJARAN --- */
+.lesson-item {
+    position: relative;
+    padding-left: 25px;
+    padding-bottom: 25px;
+    border-left: 2px solid #f1f5f9; /* Garis lurus samar */
+}
+
+.lesson-item:last-child {
+    border-left-color: transparent; /* Hilangkan garis di item terakhir */
+    padding-bottom: 0;
+}
+
+/* Titik Bulat Biru Muda di Garis Timeline */
+.lesson-item::before {
+    content: '';
+    position: absolute;
+    left: -5px; /* Menyesuaikan posisi tepat di tengah garis */
+    top: 4px;
+    width: 8px;
+    height: 8px;
+    background-color: #bae6fd; /* Warna biru muda solid persis di gambar */
+    border-radius: 50%;
+}
+
+/* Teks Jam (Berubah warna jadi Pink) */
+.lesson-time { 
+    font-size: 11px; 
+    font-weight: 700; 
+    color: #ff8fa3; /* Pink cerah */ 
+    display: flex; 
+    align-items: center; 
+    gap: 6px; 
+    margin-bottom: 6px; 
+    letter-spacing: 0.5px;
+}
+.lesson-time span { 
+    font-size: 14px !important; 
+    font-variation-settings: 'wght' 600; /* Ikon jam dibikin sedikit tebal */
+}
+
+/* Teks Mata Pelajaran */
+.lesson-subject { 
+    font-size: 16px; 
+    font-weight: 700; 
+    color: #334155; /* Abu-abu gelap/hitam */ 
+    margin-bottom: 6px; 
+    line-height: 1.3;
+}
+
+/* Teks Nama Guru (Berubah warna jadi Pink + Miring) */
+.lesson-teacher { 
+    font-size: 13px; 
+    font-style: italic; 
+    color: #ff8fa3; /* Pink cerah */ 
+    display: flex; 
+    align-items: center; 
+    gap: 6px; 
+    font-weight: 500;
+}
+.lesson-teacher span { 
+    font-size: 15px !important; 
+    font-variation-settings: 'wght' 300, 'FILL' 0; /* Ikon orang dibikin tipis elegan */
+}
+
+
+
+/* ========================================= */
+/* ======= DESAIN RANDOMIZER & WHEEL ======= */
+/* ========================================= */
+
+/* ========================================= */
+/* ======= DESAIN RANDOMIZER & WHEEL ======= */
+/* ========================================= */
+
+.randomizer-section { margin-top: 20px; margin-bottom: 40px; }
+
+/* Desain Judul Italic & Burgundi */
+.section-title-flex { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; }
+.section-title-flex h2 { font-family: 'Libre Caslon Text', serif; font-size: 26px; color: #c9184a; font-weight: 700; font-style: italic; margin: 0; }
+.icon-accent { color: #c9184a; font-size: 28px; font-variation-settings: 'wght' 300, 'FILL' 0; }
+
+.p-30 { padding: 30px; }
+.flex-col-center { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+
+/* Kapsul Control Panel (Memanjang Horizontal) */
+.generator-controls { 
+    display: flex; 
+    align-items: center; /* Sejajar tengah */
+    justify-content: space-between; 
+    gap: 25px; 
+    background-color: #ffffff; 
+    padding: 25px 35px; 
+    border-radius: 24px; 
+    border: 1px solid #ffe4e8; 
+    box-shadow: 0 4px 20px rgba(201, 24, 74, 0.03); 
+    margin-bottom: 30px; 
+}
+
+/* Label Teks Pink Pudar */
+.control-group label { 
+    font-size: 10px; 
+    text-transform: uppercase; 
+    font-weight: 900; 
+    letter-spacing: 2px; 
+    color: #ff8fa3; /* Sesuai gambar */
+    margin-bottom: 12px; 
+    display: block; 
+}
+
+/* Slider & Angka */
+.range-wrapper { display: flex; align-items: center; gap: 15px; min-width: 200px; }
+.range-wrapper input { flex: 1; accent-color: #f43f5e; height: 6px; background: #e2e8f0; border-radius: 10px; outline: none; }
+.range-value { width: 35px; height: 35px; background-color: #fff1f2; color: #f43f5e; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+
+/* Toggle Mode (Mixed / Gender) */
+.toggle-wrapper { display: flex; background-color: #f8fafc; padding: 5px; border-radius: 12px; min-width: 220px; }
+.toggle-btn { flex: 1; padding: 10px; border: none; background: transparent; border-radius: 8px; font-size: 10px; font-weight: 900; letter-spacing: 2px; color: #ff8fa3; cursor: pointer; transition: 0.3s; }
+.toggle-btn.active { background-color: #ffffff; color: #f43f5e; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+
+/* Tombol Generate */
+.action-buttons { display: flex; align-items: center; gap: 10px; margin-top: 22px; /* Turun dikit biar sejajar sama inputan */ }
+.btn-generate { background-color: #f43f5e; color: white; border: none; padding: 14px 40px; border-radius: 12px; font-size: 13px; font-weight: 800; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: 0.3s; box-shadow: 0 8px 20px rgba(244, 63, 94, 0.3); }
+.btn-generate:hover { transform: translateY(-2px); background-color: #e11d48; }
+.btn-generate .material-symbols-outlined { font-size: 18px; }
+
+.btn-reset-small { padding: 14px; background-color: #f1f5f9; color: #64748b; border: none; border-radius: 12px; cursor: pointer; transition: 0.3s; }
+.btn-reset-small:hover { background-color: #e2e8f0; color: #ef4444; }
+
+/* Responsif untuk HP agar tidak tabrakan */
+@media screen and (max-width: 900px) {
+    .generator-controls { flex-direction: column; align-items: stretch; padding: 25px; }
+    .action-buttons { margin-top: 10px; }
+}
+
+/* Grid Hasil Kelompok */
+.groups-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
+.group-card { background-color: #ffffff; border: 1px solid #ffe4e8; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.02); animation: popIn 0.3s ease-out backwards; }
+.group-header { background-color: #fff1f2; padding: 10px 15px; border-bottom: 1px solid #ffe4e8; display: flex; justify-content: space-between; align-items: center; }
+.group-title { font-size: 10px; font-weight: 900; letter-spacing: 2px; color: #c9184a; text-transform: uppercase; }
+.group-members { padding: 15px; display: flex; flex-direction: column; gap: 8px; }
+.member-item { font-size: 13px; font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 8px; }
+
+/* Spin Wheel Styling */
+.wheel-info { text-align: center; }
+.pool-label { font-size: 10px; font-weight: 900; letter-spacing: 3px; color: #94a3b8; display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 5px; }
+.pool-label span { font-size: 16px; color: #c9184a; }
+.pool-count { font-size: 28px; font-weight: 900; color: #1e293b; margin: 0; }
+.pool-total { font-size: 14px; color: #94a3b8; font-weight: normal; }
+
+.wheel-container { position: relative; width: 320px; height: 320px; margin: 0 auto; }
+.wheel-pointer { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 25px solid #1e293b; z-index: 10; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2)); }
+.wheel { width: 100%; height: 100%; border-radius: 50%; border: 8px solid #ffffff; box-shadow: 0 0 0 8px #fff1f2, 0 15px 35px rgba(0,0,0,0.1); position: relative; overflow: hidden; transition: transform 4s cubic-bezier(0.1, 0.7, 0.1, 1); }
+.wheel-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background-color: #ffffff; border-radius: 50%; border: 4px solid #fff1f2; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 5; }
+.wheel-center span { color: #c9184a; font-size: 28px; }
+
+.wheel-actions { display: flex; gap: 15px; justify-content: center; }
+.btn-spin { padding: 15px 40px; background-color: #c9184a; color: white; border: none; border-radius: 16px; font-size: 14px; font-weight: 900; letter-spacing: 2px; cursor: pointer; box-shadow: 0 8px 20px rgba(201, 24, 74, 0.3); transition: 0.3s; text-transform: uppercase; }
+.btn-spin:hover:not(:disabled) { transform: scale(1.05); }
+.btn-spin:disabled { background-color: #e2e8f0; color: #94a3b8; box-shadow: none; cursor: not-allowed; transform: none; }
+.btn-reset { padding: 15px; background-color: #f8fafc; color: #94a3b8; border: 1px solid #e2e8f0; border-radius: 16px; cursor: pointer; transition: 0.3s; }
+.btn-reset:hover:not(:disabled) { background-color: #e2e8f0; color: #1e293b; }
+
+.winner-display { background-color: #c9184a; color: white; padding: 25px; border-radius: 24px; text-align: center; box-shadow: 0 15px 30px rgba(201, 24, 74, 0.3); animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1); margin-top: 10px; width: 100%; max-width: 320px; }
+.winner-label { font-size: 10px; font-weight: 900; letter-spacing: 3px; opacity: 0.8; margin-bottom: 5px; }
+.winner-name { font-size: 30px; font-weight: 900; margin: 0 0 15px 0; }
+.badge-gender { padding: 4px 12px; border-radius: 50px; font-size: 11px; font-weight: bold; border: 1px solid rgba(255,255,255,0.3); }
+
+@keyframes popIn { 0% { opacity: 0; transform: scale(0.9) translateY(10px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+
+
+/* ========================================= */
+/* ======= DESAIN HALAMAN ANGGOTA KELAS ==== */
+/* ========================================= */
+
+.flex-col-center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.text-about { font-size: 42px; color: #c9184a; font-family: 'Libre Caslon Text', serif; font-weight: 700; margin: 15px 0; }
+.star-badge { background-color: #fff1f2; color: #f43f5e; width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; box-shadow: 0 4px 10px rgba(244, 63, 94, 0.1); }
+
+/* --- BAGIAN WALI KELAS --- */
+.teacher-section { margin-bottom: 60px; }
+.teacher-header { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; }
+.teacher-header h2 { font-family: 'Libre Caslon Text', serif; font-size: 28px; color: #1e293b; margin: 0; }
+.line-divider { flex: 1; height: 1px; background-color: #ffe4e8; display: none; }
+@media screen and (min-width: 768px) { .line-divider { display: block; } }
+
+.teacher-card { background-color: #e11d48; border-radius: 40px; padding: 40px 30px; text-align: center; color: white; position: relative; overflow: hidden; max-width: 400px; box-shadow: 0 20px 40px rgba(225, 29, 72, 0.2); transition: transform 0.4s ease; }
+.teacher-card:hover { transform: translateY(-8px); }
+
+.teacher-avatar { width: 90px; height: 90px; background-color: rgba(255,255,255,0.2); backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.3); border-radius: 50%; margin: 0 auto 20px auto; display: flex; align-items: center; justify-content: center; position: relative; z-index: 10; box-shadow: inset 0 4px 10px rgba(0,0,0,0.1); }
+.teacher-avatar .material-symbols-outlined { font-size: 40px; color: white; }
+
+.teacher-info { position: relative; z-index: 10; }
+.teacher-info h3 { font-family: 'Libre Caslon Text', serif; font-size: 24px; font-style: italic; margin: 0 0 8px 0; }
+.teacher-role { display: block; font-size: 10px; font-weight: 900; letter-spacing: 3px; color: rgba(255,255,255,0.7); margin-bottom: 15px; }
+.teacher-bio { font-size: 14px; color: rgba(255,255,255,0.9); line-height: 1.6; font-weight: 300; }
+
+.circle-deco { position: absolute; border-radius: 50%; transition: transform 0.8s ease; }
+.circle-deco.top-right { width: 140px; height: 140px; background-color: rgba(255,255,255,0.1); top: -30px; right: -30px; }
+.circle-deco.bottom-left { width: 80px; height: 80px; background-color: rgba(0,0,0,0.05); bottom: -20px; left: -20px; }
+.teacher-card:hover .circle-deco.top-right { transform: scale(1.4); }
+.teacher-card:hover .circle-deco.bottom-left { transform: scale(1.3); }
+
+/* --- BAGIAN 36 ANGGOTA KELAS --- */
+.members-header { text-align: center; margin-bottom: 30px; }
+.members-header h2 { font-family: 'Libre Caslon Text', serif; font-size: 32px; color: #1e293b; margin: 0 0 8px 0; }
+.members-header p { color: #94a3b8; font-style: italic; font-size: 16px; margin: 0; }
+
+.members-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+@media screen and (min-width: 600px) { .members-grid { grid-template-columns: repeat(3, 1fr); } }
+@media screen and (min-width: 900px) { .members-grid { grid-template-columns: repeat(4, 1fr); } }
+@media screen and (min-width: 1200px) { .members-grid { grid-template-columns: repeat(6, 1fr); } }
+
+.member-card { background-color: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.5); border-radius: 24px; padding: 25px 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.02); transition: all 0.3s ease; animation: fadeUp 0.5s backwards; }
+.member-card:hover { border-color: rgba(201, 24, 74, 0.2); box-shadow: 0 10px 25px rgba(201, 24, 74, 0.05); transform: translateY(-3px); }
+
+.member-avatar { width: 64px; height: 64px; background-color: #fff1f2; color: #fda4af; border-radius: 50%; margin: 0 auto 15px auto; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+.member-avatar .material-symbols-outlined { font-size: 30px; }
+.member-card:hover .member-avatar { background-color: #ffe4e8; color: #f43f5e; }
+
+.member-name { font-size: 14px; font-weight: 700; color: #334155; margin: 0 0 5px 0; transition: color 0.3s ease; }
+.member-card:hover .member-name { color: #f43f5e; }
+.member-role { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; color: #cbd5e1; margin: 0; transition: color 0.3s ease; }
+.member-card:hover .member-role { color: #fda4af; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================= */
+/* ======= DESAIN HALAMAN ANGGOTA KELAS ==== */
+/* ========================================= */
+
+.flex-col-center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* Judul Utama dibikin Burgundi & Italic */
+.text-about { font-size: 46px; color: #c9184a; font-family: 'Libre Caslon Text', serif; font-weight: 700; font-style: italic; margin: 15px 0; }
+.star-badge { background-color: #fff1f2; color: #f43f5e; width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; box-shadow: 0 4px 10px rgba(244, 63, 94, 0.1); }
+
+/* --- BAGIAN WALI KELAS --- */
+.teacher-section { margin-bottom: 60px; }
+.teacher-header { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; }
+/* Judul "Homeroom Teacher" dibikin Burgundi & Italic */
+.teacher-header h2 { font-family: 'Libre Caslon Text', serif; font-size: 28px; color: #c9184a; font-weight: 700; font-style: italic; margin: 0; }
+.line-divider { flex: 1; height: 1px; background-color: #ffe4e8; display: none; }
+@media screen and (min-width: 768px) { .line-divider { display: block; } }
+
+.teacher-card { background-color: #e11d48; border-radius: 40px; padding: 40px 30px; text-align: center; color: white; position: relative; overflow: hidden; max-width: 400px; box-shadow: 0 20px 40px rgba(225, 29, 72, 0.2); transition: transform 0.4s ease; }
+.teacher-card:hover { transform: translateY(-8px); }
+
+.teacher-avatar { width: 90px; height: 90px; background-color: rgba(255,255,255,0.2); backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.3); border-radius: 50%; margin: 0 auto 20px auto; display: flex; align-items: center; justify-content: center; position: relative; z-index: 10; box-shadow: inset 0 4px 10px rgba(0,0,0,0.1); }
+.teacher-avatar .material-symbols-outlined { font-size: 40px; color: white; }
+
+.teacher-info { position: relative; z-index: 10; }
+.teacher-info h3 { font-family: 'Libre Caslon Text', serif; font-size: 24px; font-weight: 700; font-style: italic; margin: 0 0 8px 0; }
+.teacher-role { display: block; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 3px; color: rgba(255,255,255,0.8); margin-bottom: 15px; }
+.teacher-bio { font-size: 14px; color: rgba(255,255,255,0.9); line-height: 1.6; font-weight: 300; }
+
+.circle-deco { position: absolute; border-radius: 50%; transition: transform 0.8s ease; }
+.circle-deco.top-right { width: 140px; height: 140px; background-color: rgba(255,255,255,0.1); top: -30px; right: -30px; }
+.circle-deco.bottom-left { width: 80px; height: 80px; background-color: rgba(0,0,0,0.05); bottom: -20px; left: -20px; }
+.teacher-card:hover .circle-deco.top-right { transform: scale(1.4); }
+.teacher-card:hover .circle-deco.bottom-left { transform: scale(1.3); }
+
+/* --- BAGIAN 36 ANGGOTA KELAS --- */
+.members-header { text-align: center; margin-bottom: 30px; }
+/* Judul "Our Fellowship" dibikin Burgundi & Italic */
+.members-header h2 { font-family: 'Libre Caslon Text', serif; font-size: 34px; color: #c9184a; font-weight: 700; font-style: italic; margin: 0 0 8px 0; }
+/* Subtitle dibikin Pink Pudar */
+.members-header p { color: #ff8fa3; font-style: italic; font-size: 16px; margin: 0; }
+
+.members-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+@media screen and (min-width: 600px) { .members-grid { grid-template-columns: repeat(3, 1fr); } }
+@media screen and (min-width: 900px) { .members-grid { grid-template-columns: repeat(4, 1fr); } }
+@media screen and (min-width: 1200px) { .members-grid { grid-template-columns: repeat(6, 1fr); } }
+
+/* Kotak Kartu Siswa */
+.member-card { background-color: #ffffff; border: 1px solid #ffe4e8; border-radius: 24px; padding: 25px 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.02); transition: all 0.3s ease; animation: fadeUp 0.5s backwards; }
+.member-card:hover { border-color: rgba(201, 24, 74, 0.2); box-shadow: 0 10px 25px rgba(201, 24, 74, 0.05); transform: translateY(-3px); }
+
+.member-avatar { width: 64px; height: 64px; background-color: #fff1f2; color: #fda4af; border-radius: 50%; margin: 0 auto 15px auto; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+.member-avatar .material-symbols-outlined { font-size: 30px; font-variation-settings: 'wght' 300; }
+.member-card:hover .member-avatar { background-color: #ffe4e8; color: #f43f5e; }
+
+/* Nama Siswa */
+.member-name { font-size: 14px; font-weight: 700; color: #475569; margin: 0 0 8px 0; transition: color 0.3s ease; }
+.member-card:hover .member-name { color: #c9184a; }
+
+/* Teks Jabatan (Student / Ketua Kelas) dibikin Pink Pudar */
+.member-role { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; color: #fda4af; margin: 0; transition: color 0.3s ease; }
+.member-card:hover .member-role { color: #f43f5e; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ========================================= */
+/* ======= DESAIN EMOJI PENGURUS KELAS ===== */
+/* ========================================= */
+
+.member-card { 
+    position: relative; /* Penting agar emoji bisa nempel di atasnya */
+}
+
+/* Jika dia Pengurus, kotak kartunya punya garis pink pudar */
+.member-card.border-pengurus {
+    border-color: rgba(201, 24, 74, 0.3);
+}
+
+/* Lingkaran Avatar untuk Pengurus jadi warna Pink Terang */
+.member-avatar.avatar-pengurus {
+    background-color: #fff1f2;
+    color: #c9184a;
+}
+
+/* Desain Bulatan Emoji di atas kartu */
+.member-emoji {
+    position: absolute;
+    top: -15px; /* Muncul sedikit ke luar kotak atas */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid #ffe4e8;
+    z-index: 10;
+}
+
+
+/* ========================================= */
+/* ======= RESPONSIVE MOBILE (BOTTOM BAR) == */
+/* ========================================= */
+
+@media screen and (max-width: 768px) {
+    /* 1. Pindahkan Sidebar ke Bawah Layar */
+    .sidebar {
+        position: fixed;
+        top: auto; /* Batalkan posisi atas dari desktop */
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 70px; /* Tinggi bar bawah */
+        padding: 0;
+        flex-direction: row; /* Ubah arah jadi menyamping */
+        box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05); /* Bayangan di atas bar */
+        z-index: 9999; /* Pastikan selalu paling depan */
+    }
+
+    /* 2. Jejerkan Menu Menyamping (Horizontal) */
+    .nav-menu {
+        flex-direction: row;
+        width: 100%;
+        height: 100%;
+        gap: 8px;
+        padding: 0 15px;
+        justify-content: flex-start;
+        align-items: center;
+        overflow-x: auto; /* Bisa digeser kanan-kiri kalau menunya banyak */
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch; /* Biar gesernya mulus di HP */
+    }
+
+    /* Sembunyikan garis scrollbar agar tetap estetik */
+    .nav-menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* 3. Sesuaikan Ukuran Kotak Ikon di HP */
+    .nav-item {
+        width: 45px;
+        height: 45px;
+        min-width: 45px; /* Mencegah ikon menyusut sampai gepeng */
+        border-radius: 12px;
+    }
+
+    .nav-item .material-symbols-outlined {
+        font-size: 24px;
+    }
+
+    /* 4. Beri Ruang di Konten Utama (Biar bawahnya nggak tertutup bar) */
+    .main-content {
+        margin-left: 0 !important; /* Hapus dorongan sidebar kiri desktop */
+        padding-bottom: 90px !important; /* Tambah ruang kosong di bawah */
+        padding-left: 20px; /* Jarak aman layar HP */
+        padding-right: 20px;
+    }
+
+    /* 5. Khusus halaman dengan Header di tengah (About/Randomizer dll) */
+    .memories-header-container {
+        padding-top: 20px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media screen and (max-width: 768px) {
+    .news-card {
+        flex-direction: column;
+        padding: 20px;
+    }
+}
